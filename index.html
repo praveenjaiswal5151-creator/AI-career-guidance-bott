@@ -1,0 +1,401 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Career Guidance Bot</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#10152f,#263b73);
+    color: white;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    padding: 25px;
+}
+
+header h1 {
+    font-size: 32px;
+    color: #65e5ff;
+}
+
+header p {
+    margin-top: 10px;
+    color: #ddd;
+}
+
+.card {
+    background: white;
+    color: #222;
+    padding: 25px;
+    border-radius: 18px;
+    margin: 15px 0;
+    box-shadow: 0 10px 30px #0004;
+}
+
+h2 {
+    color: #263b73;
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px;
+    margin-top: 8px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+button {
+    background: linear-gradient(90deg,#3454d1,#702bd1);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 9px;
+    width: 100%;
+    margin-top: 20px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: .85;
+}
+
+#result {
+    display: none;
+    background: #eaf3ff;
+    color: #222;
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 20px;
+    line-height: 1.8;
+}
+
+#result h3 {
+    color: #263b73;
+    margin-top: 12px;
+}
+
+.chat-box {
+    background: #f0f3fa;
+    border-radius: 12px;
+    padding: 15px;
+    min-height: 150px;
+    max-height: 300px;
+    overflow-y: auto;
+    color: #222;
+}
+
+.message {
+    padding: 10px;
+    border-radius: 10px;
+    margin: 8px 0;
+    max-width: 90%;
+}
+
+.bot {
+    background: #d8e8ff;
+}
+
+.user {
+    background: #d9f8e2;
+    margin-left: auto;
+    text-align: right;
+}
+
+.chat-input {
+    display: flex;
+    gap: 8px;
+}
+
+.chat-input input {
+    flex: 1;
+}
+
+.chat-input button {
+    width: 100px;
+    margin-top: 8px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #bbb;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <h1>🤖 AI Career Guidance Bot</h1>
+    <p>Discover Your Future | Build Your Career | Achieve Your Dreams</p>
+</header>
+
+<div class="card">
+
+<h2>🎓 Student Career Profile</h2>
+
+<label>Your Name</label>
+<input id="name" placeholder="Enter your name">
+
+<label>Your Education</label>
+<select id="education">
+<option value="">Select Education</option>
+<option>10th Pass</option>
+<option>12th Pass</option>
+<option>Diploma</option>
+<option>Graduate</option>
+<option>Post Graduate</option>
+</select>
+
+<label>Your Favourite Subject</label>
+<select id="subject">
+<option value="">Select Subject</option>
+<option>Science</option>
+<option>Mathematics</option>
+<option>Computer Science</option>
+<option>Commerce</option>
+<option>Arts</option>
+<option>Biology</option>
+</select>
+
+<label>Your Career Interest</label>
+<select id="interest">
+<option value="">Select Interest</option>
+<option>Technology</option>
+<option>Medical</option>
+<option>Business</option>
+<option>Government Jobs</option>
+<option>Teaching</option>
+<option>Creative Design</option>
+</select>
+
+<label>Your Skills</label>
+<input id="skills" placeholder="Example: Coding, Communication, Drawing">
+
+<button onclick="generateCareer()">🚀 Generate My Career Plan</button>
+
+<div id="result"></div>
+
+</div>
+
+<div class="card">
+
+<h2>💬 AI Career Chatbot</h2>
+
+<div class="chat-box" id="chat">
+<div class="message bot">
+Hello! 👋 I am your Career Guidance Bot. Ask me about careers, courses, skills or jobs!
+</div>
+</div>
+
+<div class="chat-input">
+<input id="question" placeholder="Ask your career question...">
+<button onclick="sendMessage()">Send</button>
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 AI Career Guidance Bot | Your Future Starts Here 🚀</p>
+</footer>
+
+</div>
+
+<script>
+
+function generateCareer() {
+
+let name = document.getElementById("name").value.trim();
+let education = document.getElementById("education").value;
+let subject = document.getElementById("subject").value;
+let interest = document.getElementById("interest").value;
+let skills = document.getElementById("skills").value;
+
+if (!name || !education || !subject || !interest) {
+    alert("Please fill all required details!");
+    return;
+}
+
+let career = "";
+let courses = "";
+let roadmap = "";
+
+switch(interest) {
+
+case "Technology":
+career = "Software Developer, Web Developer, AI Engineer, Data Analyst";
+courses = "BCA, B.Tech Computer Science, Python, JavaScript, AI and Data Science";
+roadmap = "1. Learn computer basics<br>2. Learn HTML, CSS and JavaScript<br>3. Learn Python<br>4. Build projects<br>5. Create a portfolio and apply for internships";
+break;
+
+case "Medical":
+career = "Doctor, Nurse, Pharmacist, Medical Researcher";
+courses = "MBBS, B.Sc Nursing, B.Pharm and Biotechnology";
+roadmap = "1. Study Biology and Chemistry<br>2. Research eligible courses<br>3. Prepare for relevant entrance exams<br>4. Complete professional training<br>5. Gain practical experience";
+break;
+
+case "Business":
+career = "Entrepreneur, Business Manager, Accountant, Marketing Manager";
+courses = "BBA, B.Com, MBA, Finance and Digital Marketing";
+roadmap = "1. Learn business basics<br>2. Develop communication skills<br>3. Learn finance and marketing<br>4. Gain experience<br>5. Build a business or pursue a job";
+break;
+
+case "Government Jobs":
+career = "Civil Services, SSC, Banking, Railway, State Government Jobs";
+courses = "Graduation, General Knowledge, Reasoning, Mathematics and English";
+roadmap = "1. Check eligibility<br>2. Choose an exam<br>3. Study the syllabus<br>4. Practice mock tests<br>5. Prepare for the selection process";
+break;
+
+case "Teaching":
+career = "School Teacher, Professor, Education Consultant";
+courses = "B.A., B.Sc., B.Ed., D.El.Ed. and relevant teaching qualifications";
+roadmap = "1. Choose a subject<br>2. Complete relevant graduation<br>3. Check teaching qualifications<br>4. Complete required training<br>5. Apply for teaching positions";
+break;
+
+case "Creative Design":
+career = "Graphic Designer, Animator, UI/UX Designer, Content Creator";
+courses = "Graphic Design, Animation, UI/UX Design and Video Editing";
+roadmap = "1. Learn design fundamentals<br>2. Practice design tools<br>3. Create sample projects<br>4. Build a portfolio<br>5. Apply for freelance work or jobs";
+break;
+}
+
+let result = document.getElementById("result");
+
+result.style.display = "block";
+
+result.innerHTML = `
+<h2>🎉 Hello ${escapeHTML(name)}!</h2>
+<p>Your personalized career guidance is ready.</p>
+
+<h3>📚 Education</h3>
+${escapeHTML(education)}
+
+<h3>⭐ Favourite Subject</h3>
+${escapeHTML(subject)}
+
+<h3>💡 Your Skills</h3>
+${escapeHTML(skills || "Not provided")}
+
+<h3>🎯 Recommended Careers</h3>
+${career}
+
+<h3>📖 Recommended Courses</h3>
+${courses}
+
+<h3>🛣️ Your Career Roadmap</h3>
+${roadmap}
+
+<h3>🌟 Advice</h3>
+Explore these careers, compare eligibility and course requirements, and choose based on your interests and strengths.
+`;
+
+}
+
+function escapeHTML(value) {
+return String(value).replace(/[&<>"']/g, function(c) {
+return {
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[c];
+});
+}
+
+function sendMessage() {
+
+let input = document.getElementById("question");
+let question = input.value.trim();
+
+if (!question) return;
+
+let chat = document.getElementById("chat");
+
+let userMessage = document.createElement("div");
+userMessage.className = "message user";
+userMessage.textContent = question;
+chat.appendChild(userMessage);
+
+let q = question.toLowerCase();
+let answer = "";
+
+if (q.includes("software") || q.includes("coding") || q.includes("program")) {
+answer = "To become a software developer, learn HTML, CSS, JavaScript, Python, data structures and build practical projects.";
+
+} else if (q.includes("doctor") || q.includes("medical")) {
+answer = "Explore medical careers such as MBBS, nursing and pharmacy. Check eligibility and entrance exam requirements.";
+
+} else if (q.includes("government") || q.includes("upsc") || q.includes("ssc")) {
+answer = "You can explore UPSC, SSC, banking, railway and state government exams. Start with the official syllabus and regular mock tests.";
+
+} else if (q.includes("business") || q.includes("mba")) {
+answer = "Explore BBA, B.Com, MBA, entrepreneurship, finance and digital marketing.";
+
+} else if (q.includes("teacher") || q.includes("teaching")) {
+answer = "Teaching careers may require subject-specific qualifications and B.Ed. or other approved teaching credentials.";
+
+} else if (q.includes("salary") || q.includes("income")) {
+answer = "Salary depends on your skills, education, experience, location and industry. Research current job listings for realistic salary ranges.";
+
+} else if (q.includes("course") || q.includes("study")) {
+answer = "Choose a course based on your interests, eligibility, budget and future career opportunities.";
+
+} else if (q.includes("hello") || q.includes("hi")) {
+answer = "Hello! 👋 Welcome to your AI Career Guidance Bot. What career would you like to explore?";
+
+} else if (q.includes("skill")) {
+answer = "Important skills include communication, problem-solving, computer knowledge, teamwork and critical thinking.";
+
+} else {
+answer = "I can help with technology, medical, business, teaching and government careers. Please ask a specific question about one of these topics.";
+}
+
+let botMessage = document.createElement("div");
+botMessage.className = "message bot";
+botMessage.textContent = answer;
+
+chat.appendChild(botMessage);
+chat.scrollTop = chat.scrollHeight;
+
+input.value = "";
+}
+
+document.getElementById("question").addEventListener("keydown", function(e) {
+if (e.key === "Enter") sendMessage();
+});
+
+</script>
+
+</body>
+</html>
